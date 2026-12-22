@@ -1,0 +1,66 @@
+{
+  "id": "/dashboard",
+  "name": "Bhogal Auto Dashboard",
+  "short_name": "Bhogal Admin",
+  "description": "Bhogal Auto Inventory & Admin Management App",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "categories": [
+    "business",
+    "productivity",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "/logo-new.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-new.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Inventory",
+      "url": "/dashboard/inventory",
+      "icons": [
+        {
+          "src": "/logo-new.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Point of Sale",
+      "url": "/dashboard/sale",
+      "icons": [
+        {
+          "src": "/logo-new.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

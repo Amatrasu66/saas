@@ -1,0 +1,182 @@
+@import "tailwindcss";
+@import "./screens.css";
+
+/* Taste tokens, copied as is from the reference canvas. */
+:root {
+  --taste-ground: #f5f5f7;
+  --taste-surface: #ffffff;
+  --taste-surface-muted: #ececef;
+  --taste-ink: #18181b;
+  --taste-ink-soft: #71717a;
+  --taste-ink-faint: #a1a1aa;
+  --taste-line: rgba(0, 0, 0, 0.065);
+  --taste-line-strong: rgba(0, 0, 0, 0.14);
+  --taste-img-outline: oklch(0 0 0 / 0.08);
+  --taste-accent: #3074fe;
+  --taste-ok: #15803d;
+  --taste-ok-bg: rgba(22, 163, 74, 0.09);
+  --taste-warn: #92400e;
+  --taste-warn-bg: rgba(231, 174, 46, 0.16);
+  --taste-err: #b91c1c;
+  --taste-err-bg: rgba(220, 38, 38, 0.08);
+  --taste-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --taste-ease: cubic-bezier(0.2, 0, 0, 1);
+  --taste-spring: cubic-bezier(0.22, 1.32, 0.36, 1);
+  --card-shadow: 0 0 0 1px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --cap-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 2px 8px -2px rgba(0, 0, 0, 0.08);
+  --cta-bg: linear-gradient(180deg, #4b87ff 0%, #3074fe 100%);
+  --cta-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 3px 10px -2px rgba(48, 116, 254, 0.36), 0 1px 2px rgba(0, 0, 0, 0.1);
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: var(--taste-ground);
+}
+
+/* The phone frame of the reference, without the mock bezel and status bar. */
+.screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-width: 480px;
+  margin-inline: auto;
+  overflow: hidden;
+  padding-top: max(10px, env(safe-area-inset-top));
+  background: var(--taste-ground);
+  color: var(--taste-ink);
+  font-family: var(--taste-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.screen.s-login {
+  background: #fff;
+}
+.screen :is(button, a, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--taste-accent);
+  outline-offset: 2px;
+}
+:where(.screen) button {
+  font-size: 13.333px;
+  line-height: normal;
+}
+.screen button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.screen .scroll {
+  scrollbar-width: none;
+}
+
+/* Loading, empty and error lines inside lists. */
+.screen .note {
+  padding: 28px 18px;
+  text-align: center;
+  font: 400 13px/1.45 var(--taste-sans);
+  color: var(--taste-ink-soft);
+}
+.screen .note button {
+  display: block;
+  margin: 8px auto 0;
+  font: 500 13px/1 var(--taste-sans);
+  color: var(--taste-accent);
+  cursor: pointer;
+}
+
+/* Bottom sheets sit in the top layer, over a dimmed screen. */
+dialog.screen {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  height: auto;
+  max-height: 88dvh;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow-y: auto;
+  scrollbar-width: none;
+  transform: translateY(0);
+  transition: transform 300ms var(--taste-ease);
+}
+dialog.screen:not([open]) {
+  display: none;
+}
+@starting-style {
+  dialog.screen[open] {
+    transform: translateY(100%);
+  }
+}
+dialog.screen::backdrop {
+  background: rgba(0, 0, 0, 0.42);
+}
+.screen button.row {
+  width: 100%;
+  border-inline: 0;
+  border-block-start: 0;
+  background: none;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+dialog.screen .sheet {
+  padding-bottom: max(32px, env(safe-area-inset-bottom));
+}
+
+/* The small form sheets reuse the field and button pieces of the detail screen. */
+.screen .sheet-form {
+  display: grid;
+  gap: 14px;
+}
+.screen .sheet-form .field input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--taste-line-strong);
+  border-radius: 11px;
+  background: #fff;
+  font: 400 13.5px/1 var(--taste-sans);
+  color: var(--taste-ink);
+}
+.screen .sheet-form .actions {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 10px;
+}
+.screen .sheet-form .actions button {
+  height: 40px;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: var(--cap-shadow);
+  font: 500 13.5px/1 var(--taste-sans);
+  cursor: pointer;
+}
+.screen .sheet-form .actions button[type="submit"] {
+  background: var(--cta-bg);
+  box-shadow: var(--cta-shadow);
+  color: #fff;
+}
+
+/* iOS zooms the page when a focused input is under 16px. */
+@supports (-webkit-touch-callout: none) {
+  .screen input {
+    font-size: 16px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Text that acts as a button but keeps the look of the text around it. */
+.screen .plain {
+  all: unset;
+  cursor: pointer;
+}

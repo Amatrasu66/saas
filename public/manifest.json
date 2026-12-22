@@ -1,0 +1,66 @@
+{
+  "id": "/",
+  "name": "Bhogal Auto Service",
+  "short_name": "Bhogal Auto",
+  "description": "Bhogal Auto stock, billing and jobs",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "orientation": "portrait",
+  "prefer_related_applications": false,
+  "categories": [
+    "business",
+    "productivity",
+    "shopping"
+  ],
+  "icons": [
+    {
+      "src": "/logo-new.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo-new.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Inventory",
+      "url": "/dashboard/inventory",
+      "icons": [
+        {
+          "src": "/logo-new.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Point of Sale",
+      "url": "/dashboard/sale",
+      "icons": [
+        {
+          "src": "/logo-new.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

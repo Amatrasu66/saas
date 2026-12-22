@@ -1,0 +1,41 @@
+{
+  "name": "bhogal-auto-service",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build && node -e \"const fs=require('fs'); if(fs.existsSync('dist/server/server.mjs')) fs.copyFileSync('dist/server/server.mjs','dist/server/server.js')\"",
+    "start": "vite preview",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.95.3",
+    "@tanstack/react-query": "^5.90.21",
+    "@tanstack/react-router": "^1.171.0",
+    "@tanstack/react-start": "^1.170.1",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "better-auth": "^1.7.30",
+    "bwip-js": "^4.11.4",
+    "dexie": "^4.4.7",
+    "kysely-d1": "^0.4.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "sonner": "^2.0.7",
+    "zod": "3.24.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@tailwindcss/postcss": "^4",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^6.3.1",
+    "eslint": "^9",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vite": "^8.4.4",
+    "wrangler": "^4.176.0"
+  }
+}
